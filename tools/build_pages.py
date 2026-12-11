@@ -277,6 +277,189 @@ PAGES = [
 ]
 
 
+# ---- Industry landing pages: real case studies, one per kind of business ----
+def niche(n):
+    """Build the body sections for an industry page from a dict of copy."""
+    chips = ''.join(f'<li>{c}</li>' for c in n['chips'])
+    feats = ''.join(f'<div class="feat"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><b>{t}</b><p>{d}</p></div></div>' for t, d in n['features'])
+    figs = ''.join(f'<figure><img src="portfolio/{img}" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"><figcaption><b>{cap}</b></figcaption></figure>' for img, alt, cap in n['shots'])
+    why = f"""<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">{n['why_eyebrow']}</span>
+        <h2>{n['why_h2']}</h2>
+      </div>
+      <p>{n['why_p']}</p>
+    </div>
+    <ul class="b-tags area-tags">{chips}</ul>
+  </div>
+</section>"""
+    include = f"""<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">What you get</span>
+        <h2>{n['inc_h2']}</h2>
+      </div>
+      <p>{n['inc_p']}</p>
+    </div>
+    <div class="feat-grid">{feats}</div>
+  </div>
+</section>"""
+    example = f"""<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Real example</span>
+        <h2>{n['ex_h2']}</h2>
+      </div>
+      <p>{n['ex_p']} <a href="{n['ex_url']}" target="_blank" rel="noopener">Visit {n['ex_name']} {ARROW}</a></p>
+    </div>
+    <div class="case-more">{figs}</div>
+  </div>
+</section>"""
+    return [why, include, example]
+
+
+NICHES = [
+    dict(
+        file='website-for-photographers.html', crumb='Photographer Websites',
+        title='Website for Photographers &amp; Photo Studios | Axe Connect',
+        desc='Websites for photographers and photo studios in South Africa: a gallery, online booking with deposits and a manager you run yourself. Be found on Google, not only Instagram.',
+        service='Website design for photographers and photo studios',
+        eyebrow='For photographers &amp; photo studios',
+        h1='A website for your photo studio, <em>that books clients for you.</em>',
+        lead='Instagram shows your work to people who already follow you. A website puts your studio in front of people searching Google for a photographer, lets them see your gallery and prices, and books and takes deposits while you are behind the camera.',
+        cta="openQuoteModal('Web Development')", cta_label='Get a studio website quote',
+        checks=['Online booking', 'Gallery that sells', 'Found on Google'],
+        why=dict(why_eyebrow='Why not only social media', why_h2='Be found by people <em>who do not follow you yet.</em>',
+                 why_p='When someone searches for a photo studio near them, Google shows websites, not Instagram feeds. If your studio has no website, those customers book a competitor instead. A website also stays yours: your gallery, your prices and your bookings are not at the mercy of an algorithm.',
+                 chips=['Studio photography', 'Weddings &amp; events', 'Portraits &amp; family', 'Matric &amp; graduation', 'Videography', 'Photo printing']),
+        inc_h2='Everything a photo studio needs, <em>in one site.</em>',
+        inc_p='Built for how studios actually work: show your best work, let clients choose a time, and keep your own diary under control.',
+        features=[('Gallery by category', 'Organise photos by session type, backdrop or event, with filters and a full-screen viewer that works on phones.'),
+                  ('Online booking with deposits', 'Clients pick a session, an open date and a time, and can pay a deposit to secure it, so fewer no-shows and less WhatsApp back-and-forth.'),
+                  ('A manager you run yourself', 'Upload photos, open and close dates, see bookings and post specials from a simple dashboard. No developer needed for day-to-day changes.'),
+                  ('Newsletter and specials', 'Collect sign-ups and send promotions to past clients so your quiet months fill up.'),
+                  ('Google visibility built in', 'Page titles, descriptions, structured data, a sitemap and Google Search Console set up, plus a Google Business Profile so "photo studio near me" can find you.'),
+                  ('WhatsApp and contact buttons', 'One tap to message you, call you or find your location, because most clients will contact you from their phone.')],
+        ex_h2='Built for J Masocha Photography, <em>a working studio.</em>',
+        ex_p='A website and online booking system for a photography, videography and printing studio: gallery sorted by backdrop, bookings with open dates, times and deposits, and a website manager the owner runs.',
+        ex_name='J Masocha Photography', ex_url='https://www.jmasochaphoto.co.za/',
+        shots=[('jmasocha-home.jpg', 'J Masocha Photography website homepage', 'Homepage'),
+               ('jmasocha-gallery.jpg', 'J Masocha Photography gallery grouped by backdrop with filters', 'Gallery with filters'),
+               ('jmasocha-booking.jpg', 'J Masocha Photography online booking: choose a session, date and time', 'Online booking')],
+        faq=('Photographer websites', 'Photographer website questions', [
+            ('Can clients book and pay a deposit on my website?', 'Yes. Clients choose a session, an open date and a time, and you can ask for a deposit to secure the booking. You see every booking in your dashboard.'),
+            ('Can I add and change photos myself?', 'Yes. You get a simple manager to upload photos, organise galleries, open or close dates and post specials, without calling a developer.'),
+            ('Can clients download their photos from a private gallery?', 'Yes, a private client gallery can be added. Storing many high-resolution photos costs extra because of the storage needed, and we recommend the best option for your volume in the quote.'),
+            ('Will my studio show up when people search "photo studio near me"?', 'We set up everything that helps: SEO basics, structured data, Search Console and a Google Business Profile. Rankings depend on competition and take time, so no one can honestly guarantee position one, but without a website you cannot appear at all.'),
+            ('How long does it take and what does it cost?', 'Most websites are delivered within 2 weeks or less. Request a quote and we will send a clear price based on what you need, with no hidden costs.'),
+        ]),
+    ),
+    dict(
+        file='website-for-plumbers-contractors.html', crumb='Plumber &amp; Contractor Websites',
+        title='Website for Plumbers, Electricians &amp; Contractors | Axe Connect',
+        desc='Websites for plumbers, electricians and contractors in South Africa: online quote requests, job tracking, quotes and invoices from one dashboard. Get found on Google.',
+        service='Website and job management systems for plumbers and contractors',
+        eyebrow='For plumbers, electricians &amp; contractors',
+        h1='A website that brings in <em>jobs, quotes and invoices.</em>',
+        lead='When a pipe bursts or the power trips, people search Google and call the first trusted name they find. We build your website and the job system behind it: customers request quotes online, you manage jobs and send quotes and invoices from one dashboard.',
+        cta="openQuoteModal('Web Development')", cta_label='Get a contractor website quote',
+        checks=['Quote requests online', 'Job tracking', 'Quotes &amp; invoices'],
+        why=dict(why_eyebrow='Why a website matters for trades', why_h2='Be the name people find <em>when they need you.</em>',
+                 why_p='Most customers look for a plumber or electrician online, often in an emergency. A professional website with your services, areas, registrations and a simple way to request a quote builds trust before you even pick up the phone.',
+                 chips=['Plumbers', 'Electricians', 'Builders &amp; renovators', 'Painters', 'Roofing', 'Maintenance companies']),
+        inc_h2='Built for the way trades <em>take on work.</em>',
+        inc_p='From the first enquiry to the paid invoice, everything is in one connected system.',
+        features=[('Quote requests with photo upload', 'Customers describe the problem and attach photos, so you can quote faster and arrive prepared.'),
+                  ('Ticket numbers and job tracking', 'Every request gets a ticket number and a tracking page, so customers always know where their job stands.'),
+                  ('Admin dashboard', 'Jobs, site-visit bookings and messages in one place, instead of scattered across WhatsApp and notebooks.'),
+                  ('Quotes and invoices as PDFs', 'Create quotes and invoices, email them as PDFs and issue paid receipts straight from the dashboard.'),
+                  ('Automatic reminders', 'Visit reminders and a daily summary email keep you and your customers on schedule.'),
+                  ('Show your credentials', 'Display your registrations, service areas and reviews so customers trust you before they call.')],
+        ex_h2='Built for Zicco Plumbers, <em>a PIRB-registered plumber.</em>',
+        ex_p='A website and job management system where customers request quotes online and track their job, and the business runs requests, quotes and invoices from its own dashboard.',
+        ex_name='Zicco Plumbers', ex_url='https://www.ziccoplumbers.co.za/',
+        shots=[('zicco-1.jpg', 'Zicco Plumbers website homepage', 'Homepage'),
+               ('zicco-2.jpg', 'Zicco Plumbers website service and quote request pages', 'Quote requests')],
+        faq=('Contractor websites', 'Plumber and contractor website questions', [
+            ('Can customers request a quote on my website?', 'Yes. Every service page can have a quote form with photo upload, and each request gets a ticket number so nothing is lost.'),
+            ('Can I send quotes and invoices from the system?', 'Yes. You can create quotes and invoices in your dashboard, email them to the customer as PDFs and issue paid receipts.'),
+            ('Will people find me on Google?', 'We set up SEO basics, structured data, Search Console and a Google Business Profile so you can appear when people search for your service in your area. Results take time and depend on competition.'),
+            ('How long will it take and what does it cost?', 'Most websites are delivered within 2 weeks or less. Request a quote and we will send a clear price for what you need.'),
+        ]),
+    ),
+    dict(
+        file='website-for-hotels-guesthouses.html', crumb='Hotel &amp; Guesthouse Websites',
+        title='Website for Hotels, Guesthouses &amp; B&amp;Bs | Axe Connect',
+        desc='Websites for hotels, guesthouses, lodges and B&amp;Bs in South Africa: a rooms showcase, photo gallery and booking form so guests can book direct.',
+        service='Website design for hotels, guesthouses and accommodation',
+        eyebrow='For hotels, guesthouses &amp; lodges',
+        h1='A website that fills your rooms <em>with direct bookings.</em>',
+        lead='Booking sites take a commission on every guest. Your own website shows your rooms and photos beautifully, answers questions, and lets guests send a booking request directly to you, found on Google when travellers search for where to stay.',
+        cta="openQuoteModal('Web Development')", cta_label='Get an accommodation website quote',
+        checks=['Rooms showcase', 'Booking form', 'Photo gallery'],
+        why=dict(why_eyebrow='Why your own website', why_h2='Take bookings <em>directly from guests.</em>',
+                 why_p='Travellers search Google and look at photos before they book. Your own website gives you a professional first impression, keeps guests talking to you instead of a booking platform, and builds your brand year after year.',
+                 chips=['Hotels', 'Guesthouses', 'Lodges', 'B&amp;Bs', 'Self-catering', 'Event venues']),
+        inc_h2='What an accommodation website <em>needs.</em>',
+        inc_p='Show the experience, make booking easy, and make it simple to get in touch.',
+        features=[('Book-a-room form', 'Guests choose dates, room type and number of guests, add special requests and send them straight to you.'),
+                  ('Rooms showcase', 'A page for each room type with photos, facilities and details, so guests know exactly what to expect.'),
+                  ('Gallery of the property', 'Show the rooms, the grounds, the beach or the activities, in a gallery that loads fast on phones.'),
+                  ('Contact and directions', 'Phone, WhatsApp, email and map details so guests can reach you easily.'),
+                  ('Newsletter sign-up', 'Collect guest emails and send them offers and seasonal specials.'),
+                  ('Found on Google', 'SEO basics, structured data and a Google Business Profile so travellers find your property when they search.')],
+        ex_h2='Built for Doxa Beach Hotel, <em>a hotel with online booking.</em>',
+        ex_p='A hotel website with an online room booking form, a rooms showcase and a gallery of the beach and activities.',
+        ex_name='Doxa Beach Hotel', ex_url='https://doxabeachhotel.com/',
+        shots=[('doxa-1.jpg', 'Doxa Beach Hotel website homepage and booking', 'Homepage and booking'),
+               ('doxa-2.jpg', 'Doxa Beach Hotel rooms and gallery pages', 'Rooms and gallery')],
+        faq=('Accommodation websites', 'Hotel and guesthouse website questions', [
+            ('Can guests book a room on the website?', 'Yes. We build a booking form where guests pick dates, room type and number of guests and send you the request. Online deposits or payments can be added if you need them.'),
+            ('Can I update rooms and photos myself?', 'Yes. We can give you a simple dashboard to update rooms, photos and details so the site stays accurate.'),
+            ('Will my property show up on Google?', 'We set up SEO basics, structured data, Search Console and a Google Business Profile. Rankings depend on competition and location, and they take time.'),
+            ('How long does it take and what does it cost?', 'Most websites are delivered within 2 weeks or less. Request a quote and we will send a clear price for what you need.'),
+        ]),
+    ),
+    dict(
+        file='website-for-accountants-consultants.html', crumb='Accountant &amp; Consultant Websites',
+        title='Website for Accountants, Attorneys &amp; Consultants | Axe Connect',
+        desc='Professional websites for accountants, attorneys and consultants in South Africa: service pages, client portal links, WhatsApp contact and insight posts that get you found.',
+        service='Website design for accountants, attorneys and professional services',
+        eyebrow='For accountants, attorneys &amp; consultants',
+        h1='A professional website <em>that builds trust before the first call.</em>',
+        lead='Clients choose professionals they trust. We build a clear, credible website with service pages, your registrations, easy contact and helpful articles, so people searching for accounting, tax, legal or advisory help can find you and feel confident.',
+        cta="openQuoteModal('Web Development')", cta_label='Get a professional services quote',
+        checks=['Service pages', 'Client portal link', 'WhatsApp contact'],
+        why=dict(why_eyebrow='Why professional firms need one', why_h2='Look as capable online <em>as you are in person.</em>',
+                 why_p='Referrals still matter, but most clients check a firm online before they get in touch. A professional website with clear services, credentials and contact options turns that check into an enquiry.',
+                 chips=['Accountants', 'Tax practitioners', 'Attorneys', 'Business advisors', 'Consultants', 'Financial services']),
+        inc_h2='A site that explains <em>what you do and why to trust you.</em>',
+        inc_p='Clear structure, plain language and easy ways to reach you.',
+        features=[('Service pages', 'A page for each service, such as accounting, tax and advisory, so people searching for that exact service can find you.'),
+                  ('Client portal link', 'Send existing clients straight to your portal or document system from a clear button.'),
+                  ('WhatsApp and contact buttons', 'One tap for new clients to message or call you, on any device.'),
+                  ('Insights and deadline posts', 'Publish helpful articles and tax deadline reminders that build trust and bring in search traffic.'),
+                  ('Credentials and team', 'Show your registrations, experience and team so visitors know who they are dealing with.'),
+                  ('SEO foundations', 'Titles, descriptions, structured data, sitemap, Search Console and a Google Business Profile.')],
+        ex_h2='Built for POG Advisory &amp; Chartered Accountants, <em>a SAICA-registered firm.</em>',
+        ex_p='A modern, professional website for an accounting, tax and business advisory firm, with service pages, a link to the client portal, a WhatsApp contact button and financial insight posts.',
+        ex_name='POG Advisory', ex_url='https://pogidja.co.za/',
+        shots=[('pogidja-1.jpg', 'POG Advisory and Chartered Accountants website homepage', 'Homepage'),
+               ('pogidja-2.jpg', 'POG Advisory service pages', 'Service pages')],
+        faq=('Professional services websites', 'Accountant and consultant website questions', [
+            ('Can you link my existing client portal?', 'Yes. We add a clear client portal button that sends clients to your existing portal or document system.'),
+            ('Can I publish articles and tax deadline posts?', 'Yes. We can add an insights section so you can publish helpful posts that build trust and help people find you on Google.'),
+            ('Will clients be able to contact me on WhatsApp?', 'Yes. We add WhatsApp, call and email buttons so people can reach you in one tap.'),
+            ('How long does it take and what does it cost?', 'Most websites are delivered within 2 weeks or less. Request a quote and we will send a clear price for what you need.'),
+        ]),
+    ),
+]
+
+
 def faqs_in(markup):
     out = []
     for q, a in re.findall(r'<details class="faq-item"[^>]*>\s*<summary><h3>(.*?)</h3>.*?</summary>\s*<p>(.*?)</p>', markup, re.S):
@@ -369,6 +552,15 @@ def sitemap():
     body = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, c, pr in rows)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n', encoding='utf-8')
 
+
+for n in NICHES:
+    PAGES.append(dict(
+        file=n['file'], crumb=n['crumb'], nav='services.html', mode='web',
+        title=n['title'], desc=n['desc'], service=n['service'], eyebrow=n['eyebrow'], h1=n['h1'], lead=n['lead'],
+        cta=n['cta'], cta_label=n['cta_label'], checks=n['checks'],
+        body=niche(n['why'] | {k: n[k] for k in ('inc_h2','inc_p','ex_h2','ex_p','ex_name','ex_url','shots','features')}),
+        faq=n['faq'],
+    ))
 
 for page in PAGES:
     build(page)

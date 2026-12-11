@@ -1254,6 +1254,12 @@ button.ccard{text-align:left;font:inherit;color:inherit;cursor:pointer}
 .case-more figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .case-more figcaption{padding:12px 16px;font-size:.88rem;color:var(--muted)}
 .case-more figcaption b{color:var(--ink)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.feat .icon{flex:none;width:22px;height:22px;margin-top:2px;color:var(--accent,#E5372B)}
+.feat b{display:block;font-size:1.02rem;color:var(--ink);margin-bottom:6px}
+.feat p{color:var(--muted);font-size:.95rem;line-height:1.55}
+.case-more:has(figure:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 @media(max-width:1020px){.case{grid-template-columns:1fr}.case-shots{max-width:720px}}
 @media(max-width:640px){.case-cols,.case-more{grid-template-columns:1fr}.case-phone{width:30%;border-width:3px;border-radius:14px}.case-browser{transform:none}}
 
@@ -1622,6 +1628,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <a href="./#how" data-sec="how">How we work</a>
       <a href="./#reviews" data-sec="reviews">Reviews</a>
       <a href="about.html" data-sec="about">About</a>
+      <a href="blog/">Guides</a>
       <a href="contact.html" class="active" aria-current="page" data-sec="contact">Contact</a>
     </nav>
     <div class="hdr-actions">
@@ -1748,7 +1755,7 @@ html[data-page="portfolio"] .work-all{display:none}
 <section class="sec see-more">
   <div class="wrap">
     <span class="eyebrow">Explore more</span>
-    <div class="see-also"><a href="web-development.html">Web Development <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="it-support.html">IT Support <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="business-systems.html">Business Systems <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="online-presence.html">Online Presence <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="social-media-management.html">Social Media Management <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="portfolio.html">Portfolio <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="about.html">About <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="see-also"><a href="web-development.html">Web Development <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="it-support.html">IT Support <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="business-systems.html">Business Systems <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="online-presence.html">Online Presence <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="social-media-management.html">Social Media Management <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="portfolio.html">Portfolio <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="about.html">About <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="website-for-photographers.html">Photographer Websites <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="website-for-plumbers-contractors.html">Plumber &amp; Contractor Websites <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="website-for-hotels-guesthouses.html">Hotel &amp; Guesthouse Websites <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="website-for-accountants-consultants.html">Accountant &amp; Consultant Websites <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -1814,6 +1821,13 @@ html[data-page="portfolio"] .work-all{display:none}
         <a href="online-presence.html">Domains, branding &amp; Google profile</a>
         <a href="web-development.html">Logo design &amp; brand identity</a>
         <a href="social-media-management.html" class="foot-social">Social media management <span>New</span></a>
+      </div>
+      <div class="foot-col">
+        <h3>Websites for</h3>
+        <a href="website-for-photographers.html">Photographers &amp; studios</a>
+        <a href="website-for-plumbers-contractors.html">Plumbers &amp; contractors</a>
+        <a href="website-for-hotels-guesthouses.html">Hotels &amp; guesthouses</a>
+        <a href="website-for-accountants-consultants.html">Accountants &amp; consultants</a>
       </div>
       <div class="foot-col">
         <h3>IT Support</h3>
