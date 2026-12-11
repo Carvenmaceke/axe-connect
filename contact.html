@@ -50,7 +50,10 @@ document.documentElement.classList.add('dark');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<!-- Fonts: render-blocking on desktop (no text jump), non-blocking on phones (faster first paint) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" media="(min-width: 900px)">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ── TOKENS ── */
 :root{
@@ -193,7 +196,7 @@ html.dark .theme-toggle .icon-moon{opacity:1;transform:translate(-50%,-50%) rota
 .hero-checks li{display:flex;align-items:center;gap:7px}
 .hero-checks .icon{width:16px;height:16px;color:var(--ok)}
 .hero-copy>div{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
-.hero-visual{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+.hero-visual{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center}
 .hero-visual>[data-for]{width:100%;display:flex;justify-content:center;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -256,7 +259,7 @@ html.dark .theme-toggle .icon-moon{opacity:1;transform:translate(-50%,-50%) rota
 .tapes{position:relative;overflow:hidden;padding-block:34px 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tape{position:relative;display:flex;overflow:hidden;white-space:nowrap;margin-inline:-4%}
 .tape-a{z-index:2;padding-block:18px;background:var(--panel);transform:rotate(-1.3deg);box-shadow:0 18px 40px -20px rgba(15,17,21,.6)}
-.tape-b{z-index:1;padding-block:12px;margin-top:8px;background:var(--red);transform:rotate(.9deg)}
+.tape-b{z-index:1;padding-block:12px;margin-top:8px;background:#D32F24;transform:rotate(.9deg)}
 .tape-track{display:flex;width:max-content;animation:tapeMove 42s linear infinite}
 .tape-b .tape-track{animation-duration:34s;animation-direction:reverse}
 .tape:hover .tape-track{animation-play-state:paused}
@@ -420,9 +423,10 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
 .rv-nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s,transform .2s}
 .rv-nav:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
 .rv-nav .icon{width:18px;height:18px}
-.rv-dots{display:flex;gap:8px}
-.rv-dots button{width:9px;height:9px;padding:0;border:none;border-radius:999px;background:var(--line);cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
-.rv-dots button[aria-current="true"]{width:28px;background:var(--red)}
+.rv-dots{display:flex;gap:2px}
+.rv-dots button{min-width:24px;height:24px;padding:0;border:none;background:none;cursor:pointer;display:grid;place-items:center}
+.rv-dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--line);transition:width .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
+.rv-dots button[aria-current="true"]::before{width:28px;background:var(--red)}
 @media(max-width:1020px){.rv-track .rv-card{flex-basis:calc((100% - 16px) / 2)}}
 @media(max-width:640px){.rv-track .rv-card{flex-basis:100%}.rv-viewport{margin:-10px;padding:10px}}
 .rv-source{margin-top:18px;font-size:.8rem;color:var(--muted)}
@@ -474,7 +478,9 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
 .mb-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;font-size:.72rem;font-weight:700;color:var(--muted);background:none;border:none;cursor:pointer}
 .mb-item .icon{width:20px;height:20px}
 .mb-item+.mb-item{border-left:1px solid var(--line)}
-.mb-quote{color:var(--red)}
+.mb-quote{color:#FF5A4D}
+@media(min-width:900px) and (max-width:1020px){.hero-visual{min-height:440px}}
+@media(max-width:640px){.rv-track .rv-card:not(.is-front){opacity:1;transform:none}}
 
 /* ── QUICK QUESTIONS ── */
 .quick-help{position:fixed;right:22px;bottom:24px;z-index:950}
@@ -1501,7 +1507,7 @@ html[data-page="portfolio"] .work-all{display:none}
 }
 </script>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18427746133"></script>
+<script>window.addEventListener("load",function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=AW-18427746133";document.head.appendChild(g)};"requestIdleCallback"in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1500)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -2211,7 +2217,7 @@ html[data-page="portfolio"] .work-all{display:none}
 
 <!-- QUICK QUESTIONS WIDGET -->
 <div class="quick-help" id="quickHelp">
-  <div class="qh-panel" id="qhPanel" role="dialog" aria-label="Quick questions" aria-hidden="true">
+  <div class="qh-panel" id="qhPanel" role="dialog" aria-label="Quick questions" inert>
     <div class="qh-head">
       <div>
         <strong>Quick Questions</strong>
@@ -2243,7 +2249,7 @@ html[data-page="portfolio"] .work-all{display:none}
 </div>
 
 <!-- EmailJS Library -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="window.__ejsReady&&window.__ejsReady()"></script>
 
 <script>
 // Theme (dark/light) — respects saved choice, else system preference
@@ -2400,7 +2406,7 @@ const qhPanel = document.getElementById('qhPanel');
 function setQhOpen(open) {
   qh.classList.toggle('open', open);
   qhToggle.setAttribute('aria-expanded', open);
-  qhPanel.setAttribute('aria-hidden', !open);
+  qhPanel.inert = !open;
 }
 qhToggle.addEventListener('click', () => setQhOpen(!qh.classList.contains('open')));
 qhClose.addEventListener('click', () => setQhOpen(false));
@@ -2768,9 +2774,8 @@ const EMAILJS_TEMPLATE_ID = "template_y8ztvs4";
 
 
    
-if (window.emailjs) {
-  emailjs.init(EMAILJS_PUBLIC_KEY);
-}
+window.__ejsReady = () => { if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY); };
+if (window.emailjs) window.__ejsReady();
 
 // Forms go to the Google Sheet web app in tools/forms-sheet (saved + emailed + auto-reply).
 // Leave empty to use EmailJS only. If the Sheet can't be reached, EmailJS is used as a backup.
@@ -2942,7 +2947,7 @@ function renderReviews(list) {
     const card = document.createElement('article');
     card.className = 'rv-card';
     const stars = document.createElement('span');
-    stars.className = 'rv-stars'; stars.setAttribute('aria-label', r.rating + ' out of 5 stars'); stars.innerHTML = starsHTML(r.rating);
+    stars.className = 'rv-stars'; stars.setAttribute('role', 'img'); stars.setAttribute('aria-label', r.rating + ' out of 5 stars'); stars.innerHTML = starsHTML(r.rating);
     const quote = document.createElement('blockquote'); quote.textContent = r.text || '';
     const who = document.createElement('div'); who.className = 'rv-who';
     const av = document.createElement('span'); av.className = 'rv-avatar';
@@ -3370,6 +3375,6 @@ function submitWebsiteQuoteForm() {
 
 </script>
 <script src="assets/depth3d.js?v=1" defer></script>
-<script>if (document.getElementById('hero3d')) { var h3 = document.createElement('script'); h3.type = 'module'; h3.src = 'assets/hero3d.js?v=1'; document.body.appendChild(h3); }</script>
+<script>(function(){var c=navigator.connection||{};var ok=document.getElementById('hero3d')&&matchMedia('(min-width: 900px)').matches&&!c.saveData&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||4)>=4;if(!ok)return;var h3=document.createElement('script');h3.type='module';h3.src='assets/hero3d.js?v=1';document.body.appendChild(h3)})();</script>
 </body>
 </html>

@@ -112,8 +112,8 @@ CONTACT = f'''<section class="sec contact-ways">
 </section>'''
 
 MORE_SHOTS = '''<div class="case-more">
-      <figure><img src="portfolio/jmasocha-gallery.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography gallery, grouped by backdrop colour with a timeline"><figcaption><b>Gallery.</b> Photos grouped by backdrop, with filters and a full-screen viewer.</figcaption></figure>
-      <figure><img src="portfolio/jmasocha-booking.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography online booking: choose a session, date and time"><figcaption><b>Online booking.</b> Four steps: session, date and time, details, deposit.</figcaption></figure>
+      <figure><img src="portfolio/jmasocha-gallery.webp" srcset="portfolio/jmasocha-gallery-640.webp 640w, portfolio/jmasocha-gallery.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography gallery, grouped by backdrop colour with a timeline"><figcaption><b>Gallery.</b> Photos grouped by backdrop, with filters and a full-screen viewer.</figcaption></figure>
+      <figure><img src="portfolio/jmasocha-booking.webp" srcset="portfolio/jmasocha-booking-640.webp 640w, portfolio/jmasocha-booking.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography online booking: choose a session, date and time"><figcaption><b>Online booking.</b> Four steps: session, date and time, details, deposit.</figcaption></figure>
     </div>'''
 WORK = section('id="work"').replace('<!--more-shots-->', MORE_SHOTS)
 
@@ -282,7 +282,7 @@ def niche(n):
     """Build the body sections for an industry page from a dict of copy."""
     chips = ''.join(f'<li>{c}</li>' for c in n['chips'])
     feats = ''.join(f'<div class="feat"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><b>{t}</b><p>{d}</p></div></div>' for t, d in n['features'])
-    figs = ''.join(f'<figure><img src="portfolio/{img}" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"><figcaption><b>{cap}</b></figcaption></figure>' for img, alt, cap in n['shots'])
+    figs = ''.join(f'<figure><img src="portfolio/{img}" srcset="portfolio/{img[:-5]}-640.webp 640w, portfolio/{img} 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="{alt}"><figcaption><b>{cap}</b></figcaption></figure>' for img, alt, cap in n['shots'])
     why = f"""<section class="sec">
   <div class="wrap">
     <div class="sec-head">
@@ -347,9 +347,9 @@ NICHES = [
         ex_h2='Built for J Masocha Photography, <em>a working studio.</em>',
         ex_p='A website and online booking system for a photography, videography and printing studio: gallery sorted by backdrop, bookings with open dates, times and deposits, and a website manager the owner runs.',
         ex_name='J Masocha Photography', ex_url='https://www.jmasochaphoto.co.za/',
-        shots=[('jmasocha-home.jpg', 'J Masocha Photography website homepage', 'Homepage'),
-               ('jmasocha-gallery.jpg', 'J Masocha Photography gallery grouped by backdrop with filters', 'Gallery with filters'),
-               ('jmasocha-booking.jpg', 'J Masocha Photography online booking: choose a session, date and time', 'Online booking')],
+        shots=[('jmasocha-home.webp', 'J Masocha Photography website homepage', 'Homepage'),
+               ('jmasocha-gallery.webp', 'J Masocha Photography gallery grouped by backdrop with filters', 'Gallery with filters'),
+               ('jmasocha-booking.webp', 'J Masocha Photography online booking: choose a session, date and time', 'Online booking')],
         faq=('Photographer websites', 'Photographer website questions', [
             ('Can clients book and pay a deposit on my website?', 'Yes. Clients choose a session, an open date and a time, and you can ask for a deposit to secure the booking. You see every booking in your dashboard.'),
             ('Can I add and change photos myself?', 'Yes. You get a simple manager to upload photos, organise galleries, open or close dates and post specials, without calling a developer.'),
@@ -382,8 +382,8 @@ NICHES = [
         ex_h2='Built for Zicco Plumbers, <em>a PIRB-registered plumber.</em>',
         ex_p='A website and job management system where customers request quotes online and track their job, and the business runs requests, quotes and invoices from its own dashboard.',
         ex_name='Zicco Plumbers', ex_url='https://www.ziccoplumbers.co.za/',
-        shots=[('zicco-1.jpg', 'Zicco Plumbers website homepage', 'Homepage'),
-               ('zicco-2.jpg', 'Zicco Plumbers website service and quote request pages', 'Quote requests')],
+        shots=[('zicco-1.webp', 'Zicco Plumbers website homepage', 'Homepage'),
+               ('zicco-2.webp', 'Zicco Plumbers website service and quote request pages', 'Quote requests')],
         faq=('Contractor websites', 'Plumber and contractor website questions', [
             ('Can customers request a quote on my website?', 'Yes. Every service page can have a quote form with photo upload, and each request gets a ticket number so nothing is lost.'),
             ('Can I send quotes and invoices from the system?', 'Yes. You can create quotes and invoices in your dashboard, email them to the customer as PDFs and issue paid receipts.'),
@@ -415,8 +415,8 @@ NICHES = [
         ex_h2='Built for Doxa Beach Hotel, <em>a hotel with online booking.</em>',
         ex_p='A hotel website with an online room booking form, a rooms showcase and a gallery of the beach and activities.',
         ex_name='Doxa Beach Hotel', ex_url='https://doxabeachhotel.com/',
-        shots=[('doxa-1.jpg', 'Doxa Beach Hotel website homepage and booking', 'Homepage and booking'),
-               ('doxa-2.jpg', 'Doxa Beach Hotel rooms and gallery pages', 'Rooms and gallery')],
+        shots=[('doxa-1.webp', 'Doxa Beach Hotel website homepage and booking', 'Homepage and booking'),
+               ('doxa-2.webp', 'Doxa Beach Hotel rooms and gallery pages', 'Rooms and gallery')],
         faq=('Accommodation websites', 'Hotel and guesthouse website questions', [
             ('Can guests book a room on the website?', 'Yes. We build a booking form where guests pick dates, room type and number of guests and send you the request. Online deposits or payments can be added if you need them.'),
             ('Can I update rooms and photos myself?', 'Yes. We can give you a simple dashboard to update rooms, photos and details so the site stays accurate.'),
@@ -448,8 +448,8 @@ NICHES = [
         ex_h2='Built for POG Advisory &amp; Chartered Accountants, <em>a SAICA-registered firm.</em>',
         ex_p='A modern, professional website for an accounting, tax and business advisory firm, with service pages, a link to the client portal, a WhatsApp contact button and financial insight posts.',
         ex_name='POG Advisory', ex_url='https://pogidja.co.za/',
-        shots=[('pogidja-1.jpg', 'POG Advisory and Chartered Accountants website homepage', 'Homepage'),
-               ('pogidja-2.jpg', 'POG Advisory service pages', 'Service pages')],
+        shots=[('pogidja-1.webp', 'POG Advisory and Chartered Accountants website homepage', 'Homepage'),
+               ('pogidja-2.webp', 'POG Advisory service pages', 'Service pages')],
         faq=('Professional services websites', 'Accountant and consultant website questions', [
             ('Can you link my existing client portal?', 'Yes. We add a clear client portal button that sends clients to your existing portal or document system.'),
             ('Can I publish articles and tax deadline posts?', 'Yes. We can add an insights section so you can publish helpful posts that build trust and help people find you on Google.'),

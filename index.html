@@ -51,7 +51,10 @@ document.documentElement.classList.add('dark');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<!-- Fonts: render-blocking on desktop (no text jump), non-blocking on phones (faster first paint) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" media="(min-width: 900px)">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ── TOKENS ── */
 :root{
@@ -194,7 +197,7 @@ html.dark .theme-toggle .icon-moon{opacity:1;transform:translate(-50%,-50%) rota
 .hero-checks li{display:flex;align-items:center;gap:7px}
 .hero-checks .icon{width:16px;height:16px;color:var(--ok)}
 .hero-copy>div{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
-.hero-visual{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+.hero-visual{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center}
 .hero-visual>[data-for]{width:100%;display:flex;justify-content:center;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -257,7 +260,7 @@ html.dark .theme-toggle .icon-moon{opacity:1;transform:translate(-50%,-50%) rota
 .tapes{position:relative;overflow:hidden;padding-block:34px 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tape{position:relative;display:flex;overflow:hidden;white-space:nowrap;margin-inline:-4%}
 .tape-a{z-index:2;padding-block:18px;background:var(--panel);transform:rotate(-1.3deg);box-shadow:0 18px 40px -20px rgba(15,17,21,.6)}
-.tape-b{z-index:1;padding-block:12px;margin-top:8px;background:var(--red);transform:rotate(.9deg)}
+.tape-b{z-index:1;padding-block:12px;margin-top:8px;background:#D32F24;transform:rotate(.9deg)}
 .tape-track{display:flex;width:max-content;animation:tapeMove 42s linear infinite}
 .tape-b .tape-track{animation-duration:34s;animation-direction:reverse}
 .tape:hover .tape-track{animation-play-state:paused}
@@ -421,9 +424,10 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
 .rv-nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s,transform .2s}
 .rv-nav:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
 .rv-nav .icon{width:18px;height:18px}
-.rv-dots{display:flex;gap:8px}
-.rv-dots button{width:9px;height:9px;padding:0;border:none;border-radius:999px;background:var(--line);cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
-.rv-dots button[aria-current="true"]{width:28px;background:var(--red)}
+.rv-dots{display:flex;gap:2px}
+.rv-dots button{min-width:24px;height:24px;padding:0;border:none;background:none;cursor:pointer;display:grid;place-items:center}
+.rv-dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--line);transition:width .35s cubic-bezier(.2,.7,.2,1),background-color .35s}
+.rv-dots button[aria-current="true"]::before{width:28px;background:var(--red)}
 @media(max-width:1020px){.rv-track .rv-card{flex-basis:calc((100% - 16px) / 2)}}
 @media(max-width:640px){.rv-track .rv-card{flex-basis:100%}.rv-viewport{margin:-10px;padding:10px}}
 .rv-source{margin-top:18px;font-size:.8rem;color:var(--muted)}
@@ -475,7 +479,9 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
 .mb-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;font-size:.72rem;font-weight:700;color:var(--muted);background:none;border:none;cursor:pointer}
 .mb-item .icon{width:20px;height:20px}
 .mb-item+.mb-item{border-left:1px solid var(--line)}
-.mb-quote{color:var(--red)}
+.mb-quote{color:#FF5A4D}
+@media(min-width:900px) and (max-width:1020px){.hero-visual{min-height:440px}}
+@media(max-width:640px){.rv-track .rv-card:not(.is-front){opacity:1;transform:none}}
 
 /* ── QUICK QUESTIONS ── */
 .quick-help{position:fixed;right:22px;bottom:24px;z-index:950}
@@ -1885,7 +1891,7 @@ html[data-page="portfolio"] .work-all{display:none}
 }
 </script>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18427746133"></script>
+<script>window.addEventListener("load",function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=AW-18427746133";document.head.appendChild(g)};"requestIdleCallback"in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1500)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -2250,7 +2256,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>ziccoplumbers.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Zicco Plumbers website, swipe to see more"><img src="portfolio/zicco-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Homepage"><img src="portfolio/zicco-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Services"><img src="portfolio/zicco-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Request a quote"><img src="portfolio/zicco-4.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Projects gallery"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Zicco Plumbers website, swipe to see more"><img src="portfolio/zicco-1.webp" srcset="portfolio/zicco-1-640.webp 640w, portfolio/zicco-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Homepage"><img src="portfolio/zicco-2.webp" srcset="portfolio/zicco-2-640.webp 640w, portfolio/zicco-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Services"><img src="portfolio/zicco-3.webp" srcset="portfolio/zicco-3-640.webp 640w, portfolio/zicco-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Request a quote"><img src="portfolio/zicco-4.webp" srcset="portfolio/zicco-4-640.webp 640w, portfolio/zicco-4.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Zicco Plumbers website: Projects gallery"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -2270,7 +2276,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>jmasochaphoto.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the J Masocha Photography website, swipe to see more"><img src="portfolio/jmasocha-home.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Homepage"><img src="portfolio/jmasocha-gallery.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Gallery"><img src="portfolio/jmasocha-booking.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Online booking"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the J Masocha Photography website, swipe to see more"><img src="portfolio/jmasocha-home.webp" srcset="portfolio/jmasocha-home-640.webp 640w, portfolio/jmasocha-home.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Homepage"><img src="portfolio/jmasocha-gallery.webp" srcset="portfolio/jmasocha-gallery-640.webp 640w, portfolio/jmasocha-gallery.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Gallery"><img src="portfolio/jmasocha-booking.webp" srcset="portfolio/jmasocha-booking-640.webp 640w, portfolio/jmasocha-booking.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" loading="lazy" decoding="async" alt="J Masocha Photography website: Online booking"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2290,7 +2296,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>pogidja.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the POG Advisory &amp; Chartered Accountants website, swipe to see more"><img src="portfolio/pogidja-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: Homepage"><img src="portfolio/pogidja-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: Services"><img src="portfolio/pogidja-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: About"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the POG Advisory &amp; Chartered Accountants website, swipe to see more"><img src="portfolio/pogidja-1.webp" srcset="portfolio/pogidja-1-640.webp 640w, portfolio/pogidja-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: Homepage"><img src="portfolio/pogidja-2.webp" srcset="portfolio/pogidja-2-640.webp 640w, portfolio/pogidja-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: Services"><img src="portfolio/pogidja-3.webp" srcset="portfolio/pogidja-3-640.webp 640w, portfolio/pogidja-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="POG Advisory &amp; Chartered Accountants website: About"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2310,7 +2316,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>doxabeachhotel.com</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Doxa Beach Hotel website, swipe to see more"><img src="portfolio/doxa-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Homepage and booking"><img src="portfolio/doxa-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Rooms"><img src="portfolio/doxa-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Gallery"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Doxa Beach Hotel website, swipe to see more"><img src="portfolio/doxa-1.webp" srcset="portfolio/doxa-1-640.webp 640w, portfolio/doxa-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Homepage and booking"><img src="portfolio/doxa-2.webp" srcset="portfolio/doxa-2-640.webp 640w, portfolio/doxa-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Rooms"><img src="portfolio/doxa-3.webp" srcset="portfolio/doxa-3-640.webp 640w, portfolio/doxa-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Doxa Beach Hotel website: Gallery"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2330,7 +2336,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>sagislogistics.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the SAGIS Logistics website, swipe to see more"><img src="portfolio/sagis-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Homepage"><img src="portfolio/sagis-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Company overview"><img src="portfolio/sagis-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Pick-up points and car search"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the SAGIS Logistics website, swipe to see more"><img src="portfolio/sagis-1.webp" srcset="portfolio/sagis-1-640.webp 640w, portfolio/sagis-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Homepage"><img src="portfolio/sagis-2.webp" srcset="portfolio/sagis-2-640.webp 640w, portfolio/sagis-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Company overview"><img src="portfolio/sagis-3.webp" srcset="portfolio/sagis-3-640.webp 640w, portfolio/sagis-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="SAGIS Logistics website: Pick-up points and car search"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2350,7 +2356,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>tshakafaattorneys.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the TP Tshakafa Attorneys website, swipe to see more"><img src="portfolio/tshakafa-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: Homepage"><img src="portfolio/tshakafa-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: Services"><img src="portfolio/tshakafa-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: About"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the TP Tshakafa Attorneys website, swipe to see more"><img src="portfolio/tshakafa-1.webp" srcset="portfolio/tshakafa-1-640.webp 640w, portfolio/tshakafa-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: Homepage"><img src="portfolio/tshakafa-2.webp" srcset="portfolio/tshakafa-2-640.webp 640w, portfolio/tshakafa-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: Services"><img src="portfolio/tshakafa-3.webp" srcset="portfolio/tshakafa-3-640.webp 640w, portfolio/tshakafa-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="TP Tshakafa Attorneys website: About"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2370,7 +2376,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>m4foundation.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the M4 Foundation website, swipe to see more"><img src="portfolio/m4-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: Homepage"><img src="portfolio/m4-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: About"><img src="portfolio/m4-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: Services"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the M4 Foundation website, swipe to see more"><img src="portfolio/m4-1.webp" srcset="portfolio/m4-1-640.webp 640w, portfolio/m4-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: Homepage"><img src="portfolio/m4-2.webp" srcset="portfolio/m4-2-640.webp 640w, portfolio/m4-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: About"><img src="portfolio/m4-3.webp" srcset="portfolio/m4-3-640.webp 640w, portfolio/m4-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="M4 Foundation website: Services"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -2390,7 +2396,7 @@ html[data-page="portfolio"] .work-all{display:none}
       <article class="proj">
         <div class="proj-media">
           <div class="pm-bar" aria-hidden="true"><i></i><i></i><i></i><span>miningcsi.co.za</span></div>
-          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Mining CSI website, swipe to see more"><img src="portfolio/miningcsi-1.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: Homepage"><img src="portfolio/miningcsi-2.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: About"><img src="portfolio/miningcsi-3.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: Magazine advertising"></div>
+          <div class="pm-track" tabindex="0" aria-label="Screenshots of the Mining CSI website, swipe to see more"><img src="portfolio/miningcsi-1.webp" srcset="portfolio/miningcsi-1-640.webp 640w, portfolio/miningcsi-1.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: Homepage"><img src="portfolio/miningcsi-2.webp" srcset="portfolio/miningcsi-2-640.webp 640w, portfolio/miningcsi-2.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: About"><img src="portfolio/miningcsi-3.webp" srcset="portfolio/miningcsi-3-640.webp 640w, portfolio/miningcsi-3.webp 1280w" sizes="(max-width: 720px) 92vw, 640px" width="1280" height="800" loading="lazy" decoding="async" alt="Mining CSI website: Magazine advertising"></div>
           <button type="button" class="pm-nav pm-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="pm-nav pm-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <div class="pm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -3323,7 +3329,7 @@ html[data-page="portfolio"] .work-all{display:none}
 
 <!-- QUICK QUESTIONS WIDGET -->
 <div class="quick-help" id="quickHelp">
-  <div class="qh-panel" id="qhPanel" role="dialog" aria-label="Quick questions" aria-hidden="true">
+  <div class="qh-panel" id="qhPanel" role="dialog" aria-label="Quick questions" inert>
     <div class="qh-head">
       <div>
         <strong>Quick Questions</strong>
@@ -3355,7 +3361,7 @@ html[data-page="portfolio"] .work-all{display:none}
 </div>
 
 <!-- EmailJS Library -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="window.__ejsReady&&window.__ejsReady()"></script>
 
 <script>
 // Theme (dark/light) — respects saved choice, else system preference
@@ -3512,7 +3518,7 @@ const qhPanel = document.getElementById('qhPanel');
 function setQhOpen(open) {
   qh.classList.toggle('open', open);
   qhToggle.setAttribute('aria-expanded', open);
-  qhPanel.setAttribute('aria-hidden', !open);
+  qhPanel.inert = !open;
 }
 qhToggle.addEventListener('click', () => setQhOpen(!qh.classList.contains('open')));
 qhClose.addEventListener('click', () => setQhOpen(false));
@@ -3880,9 +3886,8 @@ const EMAILJS_TEMPLATE_ID = "template_y8ztvs4";
 
 
    
-if (window.emailjs) {
-  emailjs.init(EMAILJS_PUBLIC_KEY);
-}
+window.__ejsReady = () => { if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY); };
+if (window.emailjs) window.__ejsReady();
 
 // Forms go to the Google Sheet web app in tools/forms-sheet (saved + emailed + auto-reply).
 // Leave empty to use EmailJS only. If the Sheet can't be reached, EmailJS is used as a backup.
@@ -4054,7 +4059,7 @@ function renderReviews(list) {
     const card = document.createElement('article');
     card.className = 'rv-card';
     const stars = document.createElement('span');
-    stars.className = 'rv-stars'; stars.setAttribute('aria-label', r.rating + ' out of 5 stars'); stars.innerHTML = starsHTML(r.rating);
+    stars.className = 'rv-stars'; stars.setAttribute('role', 'img'); stars.setAttribute('aria-label', r.rating + ' out of 5 stars'); stars.innerHTML = starsHTML(r.rating);
     const quote = document.createElement('blockquote'); quote.textContent = r.text || '';
     const who = document.createElement('div'); who.className = 'rv-who';
     const av = document.createElement('span'); av.className = 'rv-avatar';
@@ -4482,6 +4487,6 @@ function submitWebsiteQuoteForm() {
 
 </script>
 <script src="assets/depth3d.js?v=1" defer></script>
-<script>if (document.getElementById('hero3d')) { var h3 = document.createElement('script'); h3.type = 'module'; h3.src = 'assets/hero3d.js?v=1'; document.body.appendChild(h3); }</script>
+<script>(function(){var c=navigator.connection||{};var ok=document.getElementById('hero3d')&&matchMedia('(min-width: 900px)').matches&&!c.saveData&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||4)>=4;if(!ok)return;var h3=document.createElement('script');h3.type='module';h3.src='assets/hero3d.js?v=1';document.body.appendChild(h3)})();</script>
 </body>
 </html>
